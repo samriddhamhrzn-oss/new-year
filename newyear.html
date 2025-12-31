@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Love | Happy New Year</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+    background: linear-gradient(135deg, #0a0a2a 0%, #1a1a4a 100%);
+    color: #fff;
+    min-height: 100vh;
+    /* Remove or change this line: */
+    /* overflow: hidden; */
+    overflow-x: hidden; /* This allows vertical scrolling */
+    position: relative;
+}
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .year {
+            font-size: 8rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #ff3366, #ff9900, #ff3366);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 51, 102, 0.5);
+            letter-spacing: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .greeting {
+            font-size: 3rem;
+            color: #ffccdd;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .name {
+            font-size: 2.5rem;
+            color: #ff9900;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 153, 0, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .name::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #ff3366, transparent);
+        }
+        
+        .message-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 30px auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1.5s ease-out;
+        }
+        
+        .message-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff3366, #ff9900, #ff3366);
+        }
+        
+        .message-title {
+            font-size: 2.2rem;
+            color: #ffccdd;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .message-title::before, .message-title::after {
+            content: '❤';
+            margin: 0 15px;
+            color: #ff3366;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #e0e0ff;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        .love-declaration {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            position: relative;
+            animation: pulse 3s infinite;
+        }
+        
+        .love-text {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #ff3366, #ff9900, #ffcc00, #ff9900, #ff3366);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-size: 1.5rem;
+            color: #ffccdd;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .signature::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: 0;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(to left, #ff3366, transparent);
+        }
+        
+        /* Fireworks Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Floating Hearts */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 51, 102, 0.7);
+            font-size: 20px;
+            opacity: 0;
+            animation: floatHeart 15s infinite linear;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .year {
+                font-size: 5rem;
+                letter-spacing: 5px;
+            }
+            
+            .greeting {
+                font-size: 2.2rem;
+            }
+            
+            .name {
+                font-size: 1.8rem;
+            }
+            
+            .message-container {
+                padding: 25px;
+                margin: 20px;
+            }
+            
+            .message-title {
+                font-size: 1.8rem;
+            }
+            
+            .message-text {
+                font-size: 1.1rem;
+            }
+            
+            .love-text {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+    
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <header class="header">
+            <div class="year">2025</div>
+            <h1 class="greeting">Happy New Year, <span class="name">My Beautiful Girlfriend</span></h1>
+        </header>
+        
+        <div class="message-container">
+            <h2 class="message-title">To The Most Beautiful Woman</h2>
+            
+            <p class="message-text">
+                As the clock strikes midnight and a new year begins, I find myself lost in the thought of you. Your beauty is not just in your radiant smile or your captivating eyes, but in the way your soul shines through every gesture, every word, every glance.
+            </p>
+            
+            <p class="message-text">
+                Your beauty is like the first sunrise of the year – <span class="highlight">promising, warm, and filled with infinite possibilities</span>. It's in the way you laugh, the kindness in your heart, and the strength in your spirit. You are more beautiful than all the fireworks lighting up the sky tonight.
+            </p>
+            
+            <p class="message-text">
+                This past year with you has been the most beautiful chapter of my life. Every moment with you feels like a celebration, every memory a treasure. I fall in love with you more each day – with your intelligence, your compassion, your dreams, and the incredible woman you are becoming.
+            </p>
+            
+            <p class="message-text">
+                As we step into this new year, I promise to cherish you, to support you, to laugh with you, and to build beautiful memories together. I love you more than words can express, more than these fireworks can illuminate, more than the stars in the sky can count.
+            </p>
+            
+            <div class="love-declaration">
+                <div class="love-text">I LOVE YOU</div>
+                <div class="love-text">INFINITELY</div>
+            </div>
+            
+            <div class="signature">
+                Forever yours,<br>
+                Your loving boyfriend
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Fireworks Animation
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        // Update canvas on resize
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Firework particles
+        const particles = [];
+        const colors = [
+            '#ff3366', // Romantic pink/red
+            '#ff9900', // Warm orange
+            '#ffcc00', // Gold
+            '#00ccff', // Sky blue
+            '#ff66cc', // Light pink
+            '#66ff66', // Light green
+        ];
+        
+        // Particle class
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 6 - 3;
+                this.speedY = Math.random() * 6 - 3;
+                this.life = 30;
+                this.gravity = 0.05;
+                this.fade = 0.03;
+                this.alpha = 1;
+            }
+            
+            update() {
+                this.speedY += this.gravity;
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.alpha -= this.fade;
+                this.life--;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.closePath();
+                ctx.restore();
+            }
+        }
+        
+        // Firework class
+        class Firework {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetY = Math.random() * canvas.height * 0.5;
+                this.speed = Math.random() * 3 + 2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.particles = [];
+                this.exploded = false;
+                this.radius = 2;
+            }
+            
+            update() {
+                if (!this.exploded) {
+                    this.y -= this.speed;
+                    
+                    // Explode when reaching target height
+                    if (this.y <= this.targetY) {
+                        this.explode();
+                    }
+                }
+                
+                // Update particles
+                for (let i = 0; i < this.particles.length; i++) {
+                    this.particles[i].update();
+                    
+                    // Remove dead particles
+                    if (this.particles[i].life <= 0 || this.particles[i].alpha <= 0) {
+                        this.particles.splice(i, 1);
+                        i--;
+                    }
+                }
+            }
+            
+            explode() {
+                this.exploded = true;
+                const particleCount = Math.random() * 100 + 50;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    this.particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+            
+            draw() {
+                if (!this.exploded) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.closePath();
+                    
+                    // Add trail
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.x, this.y + 10);
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                    ctx.closePath();
+                    ctx.restore();
+                }
+                
+                // Draw particles
+                for (let i = 0; i < this.particles.length; i++) {
+                    this.particles[i].draw();
+                }
+            }
+        }
+        
+        const fireworks = [];
+        
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                // Random properties
+                const size = Math.random() * 20 + 10;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 10;
+                
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${left}%`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Create fireworks at intervals
+        function createFirework() {
+            fireworks.push(new Firework());
+            
+            // Random interval for more natural effect
+            setTimeout(createFirework, Math.random() * 500 + 300);
+        }
+        
+        // Animation loop
+        function animate() {
+            // Clear with a semi-transparent black for trailing effect
+            ctx.fillStyle = 'rgba(10, 10, 42, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Update and draw fireworks
+            for (let i = 0; i < fireworks.length; i++) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                
+                // Remove dead fireworks
+                if (fireworks[i].exploded && fireworks[i].particles.length === 0) {
+                    fireworks.splice(i, 1);
+                    i--;
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Update year to next year
+        function updateYear() {
+            const yearElement = document.querySelector('.year');
+            const currentYear = new Date().getFullYear();
+            const nextYear = currentYear + 1;
+            
+            // Animate year change
+            let year = currentYear;
+            const yearInterval = setInterval(() => {
+                yearElement.textContent = year;
+                year++;
+                if (year > nextYear) {
+                    clearInterval(yearInterval);
+                }
+            }, 100);
+        }
+        
+        // Initialize everything when page loads
+        window.addEventListener('load', function() {
+            updateYear();
+            createHearts();
+            createFirework();
+            animate();
+            
+            // Add click to create firework
+            canvas.addEventListener('click', function(e) {
+                const firework = new Firework();
+                firework.x = e.clientX;
+                firework.y = canvas.height;
+                firework.targetY = e.clientY;
+                fireworks.push(firework);
+            });
+        });
+    </script>
+</body>
+</html>
